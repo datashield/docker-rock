@@ -7,7 +7,7 @@
 # Base image tag suffix: '' (JVM) or '-native' (native executable)
 ARG VARIANT=''
 
-FROM obiba/rock:2.3.0-R4.6.1${VARIANT}
+FROM obiba/rock:2.3.1-R4.6.2${VARIANT}
 
 LABEL DataSHIELD=<info@datashield.ac.uk>
 
