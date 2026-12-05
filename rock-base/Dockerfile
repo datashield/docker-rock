@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD
 #
@@ -17,7 +18,8 @@ ENV DSTIDYVERSE_VERSION=v1.2.1
 
 ENV ROCK_LIB=/var/lib/rock/R/library
 
-RUN \
+# GITHUB_PAT (optional build secret) lifts the GitHub API rate limit for installGithub.r
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT \
   # Additional system dependencies
   apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y cmake && \
   # Update R packages

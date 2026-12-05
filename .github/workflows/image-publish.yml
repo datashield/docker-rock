@@ -98,6 +98,7 @@ jobs:
         id: push
         uses: docker/build-push-action@v5
         with:
+          secrets: GITHUB_PAT=${{ secrets.GITHUB_TOKEN }}
           context: ${{ needs.setup.outputs.folder }}
           file: ${{ needs.setup.outputs.folder }}/Dockerfile
           platforms: linux/${{ matrix.platform.arch }}
