@@ -50,6 +50,7 @@ jobs:
         id: push
         uses: docker/build-push-action@v5
         with:
+          secrets: GITHUB_PAT=${{ secrets.GITHUB_TOKEN }}
           context: rock-base
           file: rock-base/Dockerfile
           build-args: VARIANT=${{ matrix.variant.suffix }}

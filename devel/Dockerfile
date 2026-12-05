@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD Devel profile
 #
@@ -19,6 +20,6 @@ RUN apt-get update -y && \
     R -q -e "update.packages(ask=FALSE)"
 
 # dsBase
-    RUN Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
+    RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
     chown -R rock $ROCK_LIB && \
     rm -rf /var/lib/apt/lists/*

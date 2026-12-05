@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD Mediation
 #
@@ -12,7 +13,7 @@ ENV ROCK_LIB=/var/lib/rock/R/library
 
 # Install and update new R packages
 # medflex and dsMediation
-RUN apt-get update -y && \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT apt-get update -y && \
     apt-get upgrade -y && \
     apt-get autoremove -y && \
     apt-get clean && \

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD Margin Idiom profile
 #
@@ -20,7 +21,7 @@ RUN apt-get update -y; apt-get upgrade -y; apt-get autoremove -y && \
 
 # Install new R packages
 # dsBase
-RUN Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
 # dsCoda
     Rscript -e "remotes::install_github('datashield/dsCoda', ref = '$DSCODA_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
 # dsSurvival

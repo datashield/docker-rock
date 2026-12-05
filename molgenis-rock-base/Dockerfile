@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile for 'molgenis-rock-base' profile
 #
@@ -24,7 +25,7 @@ LABEL dsTidyverse=$DSTIDYVERSE_VERSION
 #     apt-get upgrade -y && \
 #     apt-get autoremove -y && \
 #     apt-get clean && \
-RUN Rscript -e "utils::update.packages(ask=FALSE)" && \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT Rscript -e "utils::update.packages(ask=FALSE)" && \
     Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
     Rscript -e "remotes::install_github('molgenis/dsTidyverse', ref = '$DSTIDYVERSE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" && \
     chown -R rock $ROCK_LIB && \
