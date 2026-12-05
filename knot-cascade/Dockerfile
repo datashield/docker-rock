@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD Junction Devel profile
 #
@@ -17,5 +18,5 @@ ENV DSBASE_VERSION=6.3.1-RC4
 RUN Rscript -e "utils::install.packages('dsTidyverse', dependencies = TRUE)"
 
 # dsBase
-RUN Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', repos = c('https://cloud.r-project.org', 'https://cran.datashield.org'), upgrade = FALSE, lib = '$ROCK_LIB')" && \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', repos = c('https://cloud.r-project.org', 'https://cran.datashield.org'), upgrade = FALSE, lib = '$ROCK_LIB')" && \
   chown -R rock $ROCK_LIB

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD GROVE profile
 #
@@ -74,7 +75,7 @@ RUN R_LIBS="${ROCK_LIB}" Rscript -e "\
     print(packageVersion('dsTidyverse'))"
 
 # Install dsGeospatial at a pinned Git reference.
-RUN test -n "${DSGEOSPATIAL_REF}" \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT test -n "${DSGEOSPATIAL_REF}" \
     && R_LIBS="${ROCK_LIB}" Rscript -e "\
         remotes::install_github( \
             '${DSGEOSPATIAL_REPO}', \

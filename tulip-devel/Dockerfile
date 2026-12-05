@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 #
 # Rock R Server Dockerfile with DataSHIELD Margin Gypsum profile
 #
@@ -22,6 +23,6 @@ LABEL dsBase=${DSBASE_VERSION}
 
 # Install new R packages
 # dsTidyverse
-RUN Rscript -e "remotes::install_github('molgenis/ds-tidyverse', ref = '$DSTIDYVERSE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" \
+RUN --mount=type=secret,id=GITHUB_PAT,env=GITHUB_PAT Rscript -e "remotes::install_github('molgenis/ds-tidyverse', ref = '$DSTIDYVERSE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" \
   && Rscript -e "remotes::install_github('datashield/dsBase', ref = '$DSBASE_VERSION', dependencies = TRUE, upgrade = FALSE, lib = '$ROCK_LIB')" \
   && chown -R rock $ROCK_LIB
